@@ -1,7 +1,7 @@
 from .base import BaseModel
 import torch
 from PIL import Image
-from transformers import AutoProcessor, AutoModelForImageTextToText
+from transformers import AutoProcessor, LlavaForConditionalGeneration
 
 
 class LFM2VL(BaseModel):
@@ -12,7 +12,7 @@ class LFM2VL(BaseModel):
         )
         self.processor = AutoProcessor.from_pretrained(model_path)
         self.model = (
-            AutoModelForImageTextToText.from_pretrained(
+            LlavaForConditionalGeneration.from_pretrained(
                 model_path,
                 attn_implementation="flash_attention_2",
                 torch_dtype=torch.bfloat16,
